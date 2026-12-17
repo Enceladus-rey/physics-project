@@ -1,0 +1,55 @@
+def nonisolated():
+    choice = chooseChoice()  
+    if choice == 1:  
+       m = float(input("input mass > ")) 
+       vf = float(input("final velocity > ")) 
+       j = float(input("impulse > ")) 
+       vi = vf - (j/m)  
+       pi = m*vi 
+       pf = m*vf 
+    elif choice == 2:  
+
+    elif choice == 5: 
+       m = float(input("input mass > ")) 
+       vf = float(input("final velocity > ")) 
+       j = float(input("impulse > ")) 
+       vi = vf - (j/m) 
+def model(): 
+    #  
+def explain():
+    print("this is the momentum bar chart calculator")
+    print("you have an option to calculate for mass, inital velocity, inital momentum, impluse, and final momentum")  
+    print("(for a singular object)")
+    print("and it will make a simple momentum bar chart graph (flipped horizontaaly) depicting the information") 
+def chooseChoice(): 
+    chosen = False 
+    while chosen == False: 
+          print("what would you like to solve for?") 
+          print("1- inital momentum") 
+          print("2- final momentum")
+          print("3- impulse") 
+          print("4- mass") 
+          print("5- initial velocity") 
+          print("6- final velocity") 
+          x = int(input("> ")) 
+          if x >= 1 and x <= 6: 
+             return x 
+          else: 
+             print("invalid input! try again")
+done = False
+while done == False:
+    print("Weclome to momentum bar chart calculator")
+    print("what will you want to do?")
+    print("1- model system")  
+    print("2- find missing value & model")
+    print("3- explain program")
+    print("4- stop program")
+    x = int(input("> "))
+    if x == 4:
+        done = True
+    elif x == 3:
+        explain()
+    elif x == 2:
+        nonisolated()
+    else:
+        print("invalid input, please try again")
