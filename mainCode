@@ -3,18 +3,27 @@ def nonIsolated():
     if choice == 1:  
        m = float(input("Please input the mass: ")) 
        vf = float(input("Please input the final velocity: ")) 
-       j = float(input("Please impulse the impulse: ")) 
+       j = float(input("Please input the impulse: ")) 
        vi = vf - (j/m)  
        pi = m*vi 
-       pf = m*vf 
+       pf = m*vf  
+       print("inital momentum = " + string(pi) + "mkg/s")
     elif choice == 2:  
-       print("hi")
-
-    elif choice == 5: 
-       m = float(input("Please input the mass: > ")) 
+       m = float(input("Please input the mass: ")) 
+       vi = float(input("Please input the inital velocity: ")) 
+       j = float(input("Please input the impulse: ")) 
+       vf = (vi/m) + j
+       pi = m*vi 
+       pf = m*vf  
+       print("final momentum = " + string(pf) + "mkg/s")
+    elif choice == 3:  
+       m = float(input("Please input the mass: ")) 
+       vi = float(input("Please input the inital velocity: "))  
        vf = float(input("Please input the final velocity: ")) 
-       j = float(input("Please impulse the impulse: ")) 
-       vi = vf - (j/m) 
+       j = m(vf) - m(vi)  
+       print("impulse = " + string(j) + "N*s")
+       pi = m*vi 
+       pf = m*vf 
 def model(): 
     print("")
 def explain():
