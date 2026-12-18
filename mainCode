@@ -1,58 +1,62 @@
 def nonIsolated():
-    choice = chooseChoice()  
-    if choice == 1:  
-       m = float(input("Please input the mass: ")) 
-       vf = float(input("Please input the final velocity: ")) 
-       j = float(input("Please input the impulse: ")) 
-       vi = vf - (j/m)  
-       pi = m*vi 
-       pf = m*vf  
-       print("inital momentum = " + string(pi) + "mkg/s")
-    elif choice == 2:  
-       m = float(input("Please input the mass: ")) 
-       vi = float(input("Please input the inital velocity: ")) 
-       j = float(input("Please input the impulse: ")) 
-       vf = (vi/m) + j
-       pi = m*vi 
-       pf = m*vf  
-       print("final momentum = " + string(pf) + "mkg/s")
-    elif choice == 3:  
-       m = float(input("Please input the mass: ")) 
-       vi = float(input("Please input the inital velocity: "))  
-       vf = float(input("Please input the final velocity: ")) 
-       j = m(vf) - m(vi)  
-       print("impulse = " + string(j) + "N*s")
-       pi = m*vi 
-       pf = m*vf 
-def model(): 
+    choice = chooseChoice()
+    if choice == 1:
+        m = float(input("Please input the mass: "))
+        vf = float(input("Please input the final velocity: "))
+        j = float(input("Please input the impulse: "))
+        vi = vf - (j / m)
+        pi = m * vi
+        pf = m * vf
+        print("initial momentum = " + str(pi) + " kg*m/s")
+    elif choice == 2:
+        m = float(input("Please input the mass: "))
+        vi = float(input("Please input the initial velocity: "))
+        j = float(input("Please input the impulse: "))
+        vf = vi + (j / m)
+        pi = m * vi
+        pf = m * vf
+        print("final momentum = " + str(pf) + " kg*m/s")
+    elif choice == 3:
+        m = float(input("Please input the mass: "))
+        vi = float(input("Please input the initial velocity: "))
+        vf = float(input("Please input the final velocity: "))
+        j = m * vf - m * vi
+        pi = m * vi
+        pf = m * vf
+        print("impulse = " + str(j) + " N*s")
+
+def model():
     print("")
+
 def explain():
     print("This is the momentum bar chart calculator!")
-    print("You have an option to calculate for mass, inital velocity, inital momentum, impluse, and final momentum")  
+    print("You have an option to calculate for mass, initial velocity, initial momentum, impulse, and final momentum")
     print("(For a singular object)")
-    print("It will make a simple momentum bar chart graph (flipped horizontaaly) depicting the information!") 
-def chooseChoice(): 
-    chosen = False 
-    while chosen == False: 
-          print("what would you like to solve for?") 
-          print("1- Initial momentum") 
-          print("2- Final momentum")
-          print("3- Impulse") 
-          print("4- Mass") 
-          print("5- Initial velocity") 
-          print("6- Final velocity") 
-          x = int(input("> ")) 
-          if x >= 1 and x <= 6: 
-             return x 
-          else: 
-             print("Invalid input! Try again")
+    print("It will make a simple momentum bar chart graph (flipped horizontally) depicting the information!")
+
+def chooseChoice():
+    chosen = False
+    while chosen == False:
+        print("What would you like to solve for?")
+        print("1- Initial momentum")
+        print("2- Final momentum")
+        print("3- Impulse")
+        print("4- Mass")
+        print("5- Initial velocity")
+        print("6- Final velocity")
+        x = int(input("> "))
+        if x >= 1 and x <= 6:
+            return x
+        else:
+            print("Invalid input! Try again")
+
 done = False
 while done == False:
     print("Welcome to momentum bar chart calculator")
     print("What will you want to do?")
-    print("1- Model system")  
+    print("1- Model system")
     print("2- Find missing value & model")
-    print("3- Explained program")
+    print("3- Explain the program")
     print("4- Stop program")
     x = int(input("> "))
     if x == 4:
@@ -60,6 +64,8 @@ while done == False:
     elif x == 3:
         explain()
     elif x == 2:
-        nonisolated()
+        nonIsolated()
+    elif x == 1:
+        model()
     else:
         print("Invalid input, please try again")
