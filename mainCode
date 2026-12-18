@@ -57,14 +57,19 @@ def chooseChoice():
             print("Invalid input! Try again")
 
 done = False
-while done == False:
+while not done:
     print("Welcome to momentum bar chart calculator")
     print("What will you want to do?")
     print("1- Model system")
     print("2- Find missing value & model")
     print("3- Explain the program")
     print("4- Stop program")
-    x = int(input("> "))
+    
+    try:
+        x = int(input("> "))
+    except EOFError:
+        break  # Exits the loop cleanly if no more input is available
+
     if x == 4:
         done = True
     elif x == 3:
@@ -75,3 +80,4 @@ while done == False:
         model()
     else:
         print("Invalid input, please try again")
+
