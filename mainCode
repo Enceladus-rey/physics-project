@@ -23,16 +23,16 @@ def nonIsolated():
         j = m * vf - m * vi
         pi = m * vi
         pf = m * vf
-        print("impulse = " + str(j) + " N*s") 
-    else:  
-        vi = float(input("Please input the initial velocity: ")) 
-        vf = float(input("Please input the final velocity: ")) 
-        j = float(input("Please input the impulse: ")) 
-        m = j/(vf - vi) 
-        pi = m * vi 
-        pf = m * vf 
-        print("impluse = " + str(m) + " kg")
-    
+        print("impulse = " + str(j) + " N*s")
+    else:
+        vi = float(input("Please input the initial velocity: "))
+        vf = float(input("Please input the final velocity: "))
+        j = float(input("Please input the impulse: "))
+        m = j / (vf - vi)
+        pi = m * vi
+        pf = m * vf
+        print("mass = " + str(m) + " kg")
+
 def model():
     print("")
 
