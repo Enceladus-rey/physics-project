@@ -1,61 +1,70 @@
-def nonIsolated():
-    choice = chooseChoice()
-    if choice == 1:
-        m = float(input("Please input the mass: "))
-        vf = float(input("Please input the final velocity: "))
-        j = float(input("Please input the impulse: "))
-        vi = vf - (j / m)
-        pi = m * vi
-        pf = m * vf
-        print("initial momentum = " + str(pi) + " kg*m/s")
-    elif choice == 2:
-        m = float(input("Please input the mass: "))
-        vi = float(input("Please input the initial velocity: "))
-        j = float(input("Please input the impulse: "))
-        vf = vi + (j / m)
-        pi = m * vi
-        pf = m * vf
-        print("final momentum = " + str(pf) + " kg*m/s")
-    elif choice == 3:
-        m = float(input("Please input the mass: "))
-        vi = float(input("Please input the initial velocity: "))
-        vf = float(input("Please input the final velocity: "))
-        j = m * vf - m * vi
-        pi = m * vi
-        pf = m * vf
-        print("impulse = " + str(j) + " N*s")
-    else:
-        vi = float(input("Please input the initial velocity: "))
-        vf = float(input("Please input the final velocity: "))
-        j = float(input("Please input the impulse: "))
-        m = j / (vf - vi)
-        pi = m * vi
-        pf = m * vf
-        print("mass = " + str(m) + " kg")
 
-def model():
-    print("")
+def model(): 
+ doneChoosing = False 
+ while doneChoosing == False:
+    m1 = float(input("mass of object 1: ")) 
+    m2 = float(input("mass of object 2: ")) 
+    vi1 = float(input("initial velocity of object 1: ")) 
+    vi2 = float(input("initial velocity of object 2: ")) 
+    vf1 = float(input("final velocity of object 1: "))  
+    vf2 = float(input("final velocity of object 2: "))  
+    if (m1 * vi1) + (m2 * vi2) == (m1 * vf1) + (m2 * vf2): 
+       print("modeling bar chart....")  
+       doneChoosing = True 
+    else: 
+       print("not so fast! the total inital momentum is different from the total final momentum!") 
+       print("this program only models isolated systems! please input different values.")  
+       print("")
+ barChart(m1, m2, vi1, vi2, vf1, vf2)
 
 def explain():
-    print("This is the momentum bar chart calculator!")
-    print("You have an option to calculate for mass, initial velocity, initial momentum, impulse, and final momentum")
-    print("(For a singular object)")
-    print("It will make a simple momentum bar chart graph (flipped horizontally) depicting the information!")
+    print("This is the momentum bar chart grapher!")
+    print("it graphs a two-object isolated system")
+    print("you can input different values for the variables") 
+    print("or if you're missing a single value (can only be one missing) then it can calulate it for you")
+    print("It will make a simple momentum bar chart graph (flipped horizontally) depicting the information!") 
+    print("")
 
-def chooseChoice():
+def solveFor():
     chosen = False
     while chosen == False:
         print("What would you like to solve for?")
-        print("1- Initial momentum")
-        print("2- Final momentum")
-        print("3- Impulse")
-        print("4- Mass")
+        print("1- Initial velocity")
+        print("2- Final velocty")
+        print("3- Mass")
         x = int(input("> "))
-        if x >= 1 and x <= 4:
-            return x
+        if x >= 1 and x <= 3:
+            if x == 1: 
+               x = int(input("1- object 1\n2- object 2\n> ")) 
+               if x >= 1 and x <= 2: 
+                  chosen = True 
+               else: 
+                  print("invalid input! try again") 
+            elif x == 2: 
+               x = int(input("1- object 1\n2- object 2\n> ")) 
+               if x == 1: 
+                  x = 3
+                  chosen = True  
+               elif x == 2: 
+                  x = 4 
+                  chosen = True
+               else: 
+                  print("invalid input! try again")  
+            else: 
+               x = int(input("1- object 1\n2- object 2\n> ")) 
+               if x == 1: 
+                  x = 5
+                  chosen = True  
+               elif x == 2: 
+                  x = 6 
+                  chosen = True
+               else: 
+                  print("invalid input! try again")  
         else:
-            print("Invalid input! Try again")
-
+            print("Invalid input! Try again") 
+            print("")
+def barChart(): 
+    # to be done laterrrrrr
 done = False
 while not done:
     print("Welcome to momentum bar chart calculator")
@@ -75,7 +84,7 @@ while not done:
     elif x == 3:
         explain()
     elif x == 2:
-        nonIsolated()
+        solveFor()
     elif x == 1:
         model()
     else:
