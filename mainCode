@@ -14,7 +14,7 @@ def model():
        print("not so fast! the total inital momentum is different from the total final momentum!")
        print("this program only models isolated systems! please input different values.")
        print("")
-barChart(m1, m2, vi1, vi2, vf1, vf2)
+ barChart(m1, m2, vi1, vi2, vf1, vf2)
 
 def explain():
     print("This is the momentum bar chart grapher!")
