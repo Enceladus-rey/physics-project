@@ -1,28 +1,28 @@
 
-def model(): 
- doneChoosing = False 
+def model():
+ doneChoosing = False
  while doneChoosing == False:
-    m1 = float(input("mass of object 1: ")) 
-    m2 = float(input("mass of object 2: ")) 
-    vi1 = float(input("initial velocity of object 1: ")) 
-    vi2 = float(input("initial velocity of object 2: ")) 
-    vf1 = float(input("final velocity of object 1: "))  
-    vf2 = float(input("final velocity of object 2: "))  
-    if (m1 * vi1) + (m2 * vi2) == (m1 * vf1) + (m2 * vf2): 
-       print("modeling bar chart....")  
-       doneChoosing = True 
-    else: 
-       print("not so fast! the total inital momentum is different from the total final momentum!") 
-       print("this program only models isolated systems! please input different values.")  
+    m1 = float(input("mass of object 1: "))
+    m2 = float(input("mass of object 2: "))
+    vi1 = float(input("initial velocity of object 1: "))
+    vi2 = float(input("initial velocity of object 2: "))
+    vf1 = float(input("final velocity of object 1: "))
+    vf2 = float(input("final velocity of object 2: "))
+    if (m1 * vi1) + (m2 * vi2) == (m1 * vf1) + (m2 * vf2):
+       print("modeling bar chart....")
+       doneChoosing = True
+    else:
+       print("not so fast! the total inital momentum is different from the total final momentum!")
+       print("this program only models isolated systems! please input different values.")
        print("")
- barChart(m1, m2, vi1, vi2, vf1, vf2)
+barChart(m1, m2, vi1, vi2, vf1, vf2)
 
 def explain():
     print("This is the momentum bar chart grapher!")
     print("it graphs a two-object isolated system")
-    print("you can input different values for the variables") 
+    print("you can input different values for the variables")
     print("or if you're missing a single value (can only be one missing) then it can calulate it for you")
-    print("It will make a simple momentum bar chart graph (flipped horizontally) depicting the information!") 
+    print("It will make a simple momentum bar chart graph (flipped horizontally) depicting the information!")
     print("")
 
 def solveFor():
@@ -34,79 +34,85 @@ def solveFor():
         print("3- Mass")
         x = int(input("> "))
         if x >= 1 and x <= 3:
-            if x == 1: 
-               x = int(input("1- object 1\n2- object 2\n> ")) 
-               if x >= 1 and x <= 2: 
-                  chosen = True 
-               else: 
-                  print("invalid input! try again") 
-            elif x == 2: 
-               x = int(input("1- object 1\n2- object 2\n> ")) 
-               if x == 1: 
+            if x == 1:
+               x = int(input("1- object 1\n2- object 2\n> "))
+               if x >= 1 and x <= 2:
+                  chosen = True
+               else:
+                  print("invalid input! try again")
+            elif x == 2:
+               x = int(input("1- object 1\n2- object 2\n> "))
+               if x == 1:
                   x = 3
-                  chosen = True  
-               elif x == 2: 
-                  x = 4 
                   chosen = True
-               else: 
-                  print("invalid input! try again")  
-            else: 
-               x = int(input("1- object 1\n2- object 2\n> ")) 
-               if x == 1: 
+               elif x == 2:
+                  x = 4
+                  chosen = True
+               else:
+                  print("invalid input! try again")
+            else:
+               x = int(input("1- object 1\n2- object 2\n> "))
+               if x == 1:
                   x = 5
-                  chosen = True  
-               elif x == 2: 
-                  x = 6 
                   chosen = True
-               else: 
-                  print("invalid input! try again")  
+               elif x == 2:
+                  x = 6
+                  chosen = True
+               else:
+                  print("invalid input! try again")
         else:
-            print("Invalid input! Try again") 
-            print("")  
+            print("Invalid input! Try again")
+            print("")
     if x == 1:        # the following code will be disgusting & repulsive & unreadable & unexcusable. i am sorry
-       m1 = float(input("mass of object 1: ")) 
-       m2 = float(input("mass of object 2: ")) 
-       vi2 = float(input("initial velocity of object 2: ")) 
-       vf1 = float(input("final velocity of object 1: "))  
-       vf2 = float(input("final velocity of object 2: "))   
+       m1 = float(input("mass of object 1: "))
+       m2 = float(input("mass of object 2: "))
+       vi2 = float(input("initial velocity of object 2: "))
+       vf1 = float(input("final velocity of object 1: "))
+       vf2 = float(input("final velocity of object 2: "))
        vi1 = vf1 + ((m2*vf2)/m1) - ((m2*vi2)/m1)
-    elif x == 2: 
-       m1 = float(input("mass of object 1: ")) 
-       m2 = float(input("mass of object 2: ")) 
-       vi1 = float(input("initial velocity of object 1: ")) 
-       vf1 = float(input("final velocity of object 1: "))  
-       vf2 = float(input("final velocity of object 2: "))    
+       print("initial velocity of object 1: " + str(vi1))
+    elif x == 2:
+       m1 = float(input("mass of object 1: "))
+       m2 = float(input("mass of object 2: "))
+       vi1 = float(input("initial velocity of object 1: "))
+       vf1 = float(input("final velocity of object 1: "))
+       vf2 = float(input("final velocity of object 2: "))
        vi2 = ((m1*vf1)/m2) + vf2 - ((m1*vi1)/m2)
-    elif x == 3: 
-       m1 = float(input("mass of object 1: ")) 
-       m2 = float(input("mass of object 2: ")) 
-       vi1 = float(input("initial velocity of object 1: ")) 
-       vi2 = float(input("initial velocity of object 2: ")) 
-       vf2 = float(input("final velocity of object 2: "))     
-       vf1 = vi1 + ((m2*vi2)/m1) - ((m2*vf2)/m1) 
-    elif x == 4: 
-       m1 = float(input("mass of object 1: ")) 
-       m2 = float(input("mass of object 2: ")) 
-       vi1 = float(input("initial velocity of object 1: ")) 
-       vi2 = float(input("initial velocity of object 2: ")) 
-       vf1 = float(input("final velocity of object 1: "))   
+       print("initial velocity of object 2: " + str(vi2))
+    elif x == 3:
+       m1 = float(input("mass of object 1: "))
+       m2 = float(input("mass of object 2: "))
+       vi1 = float(input("initial velocity of object 1: "))
+       vi2 = float(input("initial velocity of object 2: "))
+       vf2 = float(input("final velocity of object 2: "))
+       vf1 = vi1 + ((m2*vi2)/m1) - ((m2*vf2)/m1)
+       print("final velocity of object 1: " + str(vf1))
+    elif x == 4:
+       m1 = float(input("mass of object 1: "))
+       m2 = float(input("mass of object 2: "))
+       vi1 = float(input("initial velocity of object 1: "))
+       vi2 = float(input("initial velocity of object 2: "))
+       vf1 = float(input("final velocity of object 1: "))
        vf2 = ((m1*vi1)/m2) + vi2 - ((m1*vf1)/m2)
-    elif x == 5: 
-       m2 = float(input("mass of object 2: ")) 
-       vi1 = float(input("initial velocity of object 1: ")) 
-       vi2 = float(input("initial velocity of object 2: ")) 
-       vf1 = float(input("final velocity of object 1: "))  
-       vf2 = float(input("final velocity of object 2: "))    
-       m1 = ((m1*vf1)/vi1) + ((m2*vf2)/vi1) - ((m2*vi2)/vi1)
-    else:  
-       m1 = float(input("mass of object 1: ")) 
-       vi1 = float(input("initial velocity of object 1: ")) 
-       vi2 = float(input("initial velocity of object 2: ")) 
-       vf1 = float(input("final velocity of object 1: "))  
-       vf2 = float(input("final velocity of object 2: "))    
-       m2 = ((m1*vf1)/vi2) + ((m2*vf2)/vi2) - ((m1*vi1)/vi2)  
-    barChart(m1, m2, vi1, vi2, vf1, vf2)
-def barChart(m1, m2, vi1, vi2, vf1, vf2): 
+       print("final velocity of object 2: " + str(vf2))
+    elif x == 5:
+       m2 = float(input("mass of object 2: "))
+       vi1 = float(input("initial velocity of object 1: "))
+       vi2 = float(input("initial velocity of object 2: "))
+       vf1 = float(input("final velocity of object 1: "))
+       vf2 = float(input("final velocity of object 2: "))
+       m1 = (m2*(vi2-vf2))/(vf1-vi1)
+       print("mass of object 1: " + str(m1))
+    else:
+       m1 = float(input("mass of object 1: "))
+       vi1 = float(input("initial velocity of object 1: "))
+       vi2 = float(input("initial velocity of object 2: "))
+       vf1 = float(input("final velocity of object 1: "))
+       vf2 = float(input("final velocity of object 2: "))
+       m2 = (m1*(vf1-vi1))/(vi2-vf2)
+       print("mass of object 2: " + str(m2))
+       barChart(m1, m2, vi1, vi2, vf1, vf2)
+def barChart(m1, m2, vi1, vi2, vf1, vf2):
     # to be done laterrr
 done = False
 while not done:
@@ -116,7 +122,7 @@ while not done:
     print("2- Find missing value & model")
     print("3- Explain the program")
     print("4- Stop program")
-    
+
     try:
         x = int(input("> "))
     except EOFError:
