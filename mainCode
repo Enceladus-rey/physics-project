@@ -139,7 +139,7 @@ def barChart(m1, m2, vi1, vi2, vf1, vf2):
     print("pf2 |" + l4)
 done = False
 while not done:
-    print("Welcome to momentum bar chart calculator")
+    print("Welcome to momentum bar chart grapher")
     print("What will you want to do?")
     print("1- Model system")
     print("2- Find missing value & model")
