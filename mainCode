@@ -118,16 +118,16 @@ def barChart(m1, m2, vi1, vi2, vf1, vf2):
     pf2 = m2 * vf2 
     x = float(input("how much should each block on the graph represent (in N*s) > ")) 
     l1 = ""  # inital momentum object 1
-    for i in range(int(pi1/x)-1): 
+    for i in range(int(pi1/x)): 
         l1 += "*" 
     l2 = ""  # inital momentum object 2
-    for i in range(int(pi2/x)-1): 
+    for i in range(int(pi2/x)): 
         l2 += "*" 
     l3 = ""  # final momentum object 1
-    for i in range(int(pf1/x)-1): 
+    for i in range(int(pf1/x)): 
         l3 += "*" 
     l4 = ""  # final momentum object 2
-    for i in range(int(pf2/x)-1): 
+    for i in range(int(pf2/x)): 
         l4 += "*"  
     print("bar graph (horizontally flipped): ") 
     print("pi1 |" + l1) 
