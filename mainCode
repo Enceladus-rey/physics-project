@@ -1,164 +1,222 @@
+import math
+
+
+def get_float(prompt):
+  while True:
+    try:
+      return float(input(prompt))
+    except ValueError:
+      print("Invalid number! Please enter a valid numeric value.")
+
+
+def get_int(prompt, min_val=None, max_val=None):
+  while True:
+    try:
+      val = int(input(prompt))
+      if (min_val is not None and val < min_val) or (
+          max_val is not None and val > max_val
+      ):
+        print(f"Please enter a number between {min_val} and {max_val}.")
+        continue
+      return val
+    except ValueError:
+      print("Invalid input! Please enter a whole number.")
+
 
 def model():
- doneChoosing = False
- while doneChoosing == False:
-    m1 = float(input("mass of object 1: "))
-    m2 = float(input("mass of object 2: "))
-    vi1 = float(input("initial velocity of object 1: "))
-    vi2 = float(input("initial velocity of object 2: "))
-    vf1 = float(input("final velocity of object 1: "))
-    vf2 = float(input("final velocity of object 2: "))
-    if (m1 * vi1) + (m2 * vi2) == (m1 * vf1) + (m2 * vf2):
-       doneChoosing = True
+  while True:
+    m1 = get_float("Mass of object 1: ")
+    m2 = get_float("Mass of object 2: ")
+    vi1 = get_float("Initial velocity of object 1: ")
+    vi2 = get_float("Initial velocity of object 2: ")
+    vf1 = get_float("Final velocity of object 1: ")
+    vf2 = get_float("Final velocity of object 2: ")
+
+    pi_total = (m1 * vi1) + (m2 * vi2)
+    pf_total = (m1 * vf1) + (m2 * vf2)
+
+    if math.isclose(pi_total, pf_total, rel_tol=1e-5, abs_tol=1e-6):
+      break
     else:
-       print("not so fast! the total inital momentum is different from the total final momentum!")
-       print("this program only models isolated systems! please input different values.")
-       print("")
- barChart(m1, m2, vi1, vi2, vf1, vf2)
+      print(
+          "Not so fast! The total initial momentum is different from the total"
+          " final momentum!"
+      )
+      print(
+          f"Initial: {pi_total:.4f} N*s | Final: {pf_total:.4f} N*s"
+      )
+      print(
+          "This program only models isolated systems! Please input different"
+          " values.\n"
+      )
+
+  bar_chart(m1, m2, vi1, vi2, vf1, vf2)
+
 
 def explain():
-    print("This is the momentum bar chart grapher!")
-    print("it graphs a two-object isolated system")
-    print("you can input different values for the variables")
-    print("or if you're missing a single value (can only be one missing) then it can calulate it for you")
-    print("It will make a simple momentum bar chart graph (flipped horizontally) depicting the information!")
-    print("")
+  print("\nThis is the momentum bar chart grapher!")
+  print("It graphs a two-object isolated system.")
+  print("You can input different values for the variables,")
+  print("or if you're missing a single value, it can calculate it for you.")
+  print(
+      "It will make a simple momentum bar chart graph (flipped horizontally)"
+      " depicting the information!\n"
+  )
 
-def solveFor():
-    chosen = False
-    while chosen == False:
-        print("What would you like to solve for?")
-        print("1- Initial velocity")
-        print("2- Final velocty")
-        print("3- Mass")
-        x = int(input("> "))
-        if x >= 1 and x <= 3:
-            if x == 1:
-               x = int(input("1- object 1\n2- object 2\n> "))
-               if x >= 1 and x <= 2:
-                  chosen = True
-               else:
-                  print("invalid input! try again")
-            elif x == 2:
-               x = int(input("1- object 1\n2- object 2\n> "))
-               if x == 1:
-                  x = 3
-                  chosen = True
-               elif x == 2:
-                  x = 4
-                  chosen = True
-               else:
-                  print("invalid input! try again")
-            else:
-               x = int(input("1- object 1\n2- object 2\n> "))
-               if x == 1:
-                  x = 5
-                  chosen = True
-               elif x == 2:
-                  x = 6
-                  chosen = True
-               else:
-                  print("invalid input! try again")
-        else:
-            print("Invalid input! Try again")
-            print("")
-    if x == 1:        # the following code will be disgusting & repulsive & unreadable & unexcusable. i am sorry
-       m1 = float(input("mass of object 1: "))
-       m2 = float(input("mass of object 2: "))
-       vi2 = float(input("initial velocity of object 2: "))
-       vf1 = float(input("final velocity of object 1: "))
-       vf2 = float(input("final velocity of object 2: "))
-       vi1 = vf1 + ((m2*vf2)/m1) - ((m2*vi2)/m1)
-       print("initial velocity of object 1: " + str(vi1))
-    elif x == 2:
-       m1 = float(input("mass of object 1: "))
-       m2 = float(input("mass of object 2: "))
-       vi1 = float(input("initial velocity of object 1: "))
-       vf1 = float(input("final velocity of object 1: "))
-       vf2 = float(input("final velocity of object 2: "))
-       vi2 = ((m1*vf1)/m2) + vf2 - ((m1*vi1)/m2)
-       print("initial velocity of object 2: " + str(vi2))
-    elif x == 3:
-       m1 = float(input("mass of object 1: "))
-       m2 = float(input("mass of object 2: "))
-       vi1 = float(input("initial velocity of object 1: "))
-       vi2 = float(input("initial velocity of object 2: "))
-       vf2 = float(input("final velocity of object 2: "))
-       vf1 = vi1 + ((m2*vi2)/m1) - ((m2*vf2)/m1)
-       print("final velocity of object 1: " + str(vf1))
-    elif x == 4:
-       m1 = float(input("mass of object 1: "))
-       m2 = float(input("mass of object 2: "))
-       vi1 = float(input("initial velocity of object 1: "))
-       vi2 = float(input("initial velocity of object 2: "))
-       vf1 = float(input("final velocity of object 1: "))
-       vf2 = ((m1*vi1)/m2) + vi2 - ((m1*vf1)/m2)
-       print("final velocity of object 2: " + str(vf2))
-    elif x == 5:
-       m2 = float(input("mass of object 2: "))
-       vi1 = float(input("initial velocity of object 1: "))
-       vi2 = float(input("initial velocity of object 2: "))
-       vf1 = float(input("final velocity of object 1: "))
-       vf2 = float(input("final velocity of object 2: "))
-       m1 = (m2*(vi2-vf2))/(vf1-vi1)
-       print("mass of object 1: " + str(m1))
+
+def solve_for():
+  print("\nWhat would you like to solve for?")
+  print("1- Initial velocity")
+  print("2- Final velocity")
+  print("3- Mass")
+  category = get_int("> ", 1, 3)
+
+  obj = get_int("1- Object 1\n2- Object 2\n> ", 1, 2)
+
+  # Map selection to the variable key
+  target_map = {
+      (1, 1): "vi1",
+      (1, 2): "vi2",
+      (2, 1): "vf1",
+      (2, 2): "vf2",
+      (3, 1): "m1",
+      (3, 2): "m2",
+  }
+  target = target_map[(category, obj)]
+
+  prompts = {
+      "m1": "Mass of object 1: ",
+      "m2": "Mass of object 2: ",
+      "vi1": "Initial velocity of object 1: ",
+      "vi2": "Initial velocity of object 2: ",
+      "vf1": "Final velocity of object 1: ",
+      "vf2": "Final velocity of object 2: ",
+  }
+
+  # Collect only the 5 known values
+  vals = {}
+  for key, label in prompts.items():
+    if key != target:
+      vals[key] = get_float(label)
+
+  try:
+    if target == "vi1":
+      vals["vi1"] = (
+          vals["vf1"]
+          + ((vals["m2"] * vals["vf2"]) / vals["m1"])
+          - ((vals["m2"] * vals["vi2"]) / vals["m1"])
+      )
+    elif target == "vi2":
+      vals["vi2"] = (
+          ((vals["m1"] * vals["vf1"]) / vals["m2"])
+          + vals["vf2"]
+          - ((vals["m1"] * vals["vi1"]) / vals["m2"])
+      )
+    elif target == "vf1":
+      vals["vf1"] = (
+          vals["vi1"]
+          + ((vals["m2"] * vals["vi2"]) / vals["m1"])
+          - ((vals["m2"] * vals["vf2"]) / vals["m1"])
+      )
+    elif target == "vf2":
+      vals["vf2"] = (
+          ((vals["m1"] * vals["vi1"]) / vals["m2"])
+          + vals["vi2"]
+          - ((vals["m1"] * vals["vf1"]) / vals["m2"])
+      )
+    elif target == "m1":
+      vals["m1"] = (vals["m2"] * (vals["vi2"] - vals["vf2"])) / (
+          vals["vf1"] - vals["vi1"]
+      )
+    elif target == "m2":
+      vals["m2"] = (vals["m1"] * (vals["vf1"] - vals["vi1"])) / (
+          vals["vi2"] - vals["vf2"]
+      )
+  except ZeroDivisionError:
+    print(
+        "\nCannot solve: division by zero (e.g., mass is 0 or velocity did not"
+        " change).\n"
+    )
+    return
+
+  print(f"{prompts[target]}{vals[target]:.4f}\n")
+  bar_chart(
+      vals["m1"], vals["m2"], vals["vi1"], vals["vi2"], vals["vf1"], vals["vf2"]
+  )
+
+
+def bar_chart(m1, m2, vi1, vi2, vf1, vf2):
+  pi1 = m1 * vi1
+  pi2 = m2 * vi2
+  pf1 = m1 * vf1
+  pf2 = m2 * vf2
+
+  while True:
+    scale = get_float(
+        "How much should each block on the graph represent (in N*s) > "
+    )
+    if scale > 0:
+      break
+    print("Scale must be greater than 0.")
+
+  # Calculate block counts (positive or negative)
+  blocks = {
+      "pi1": int(round(pi1 / scale)),
+      "pi2": int(round(pi2 / scale)),
+      "pf1": int(round(pf1 / scale)),
+      "pf2": int(round(pf2 / scale)),
+  }
+
+  # Align the center axis if there are negative values
+  max_neg = max([0] + [abs(b) for b in blocks.values() if b < 0])
+
+  def format_bar(label, count, value):
+    if count < 0:
+      neg_part = "-" * abs(count)
+      return f"{label:<4} {neg_part:>{max_neg}}| ({value:.2f} N*s)"
     else:
-       m1 = float(input("mass of object 1: "))
-       vi1 = float(input("initial velocity of object 1: "))
-       vi2 = float(input("initial velocity of object 2: "))
-       vf1 = float(input("final velocity of object 1: "))
-       vf2 = float(input("final velocity of object 2: "))
-       m2 = (m1*(vf1-vi1))/(vi2-vf2)
-       print("mass of object 2: " + str(m2))
-    barChart(m1, m2, vi1, vi2, vf1, vf2)
-def barChart(m1, m2, vi1, vi2, vf1, vf2):
-    pi1 = m1 * vi1 
-    pi2 = m2 * vi2 
-    pf1 = m1 * vf1 
-    pf2 = m2 * vf2 
-    x = float(input("how much should each block on the graph represent (in N*s) > ")) 
-    l1 = ""  # inital momentum object 1
-    for i in range(int(pi1/x)): 
-        l1 += "*" 
-    l2 = ""  # inital momentum object 2
-    for i in range(int(pi2/x)): 
-        l2 += "*" 
-    l3 = ""  # final momentum object 1
-    for i in range(int(pf1/x)): 
-        l3 += "*" 
-    l4 = ""  # final momentum object 2
-    for i in range(int(pf2/x)): 
-        l4 += "*"  
-    print("bar graph (horizontally flipped): ") 
-    print("pi1 |" + l1) 
-    print("+   |") 
-    print("pi2 |" + l2) 
-    print("=   |") 
-    print("pf1 |" + l3) 
-    print("+   |") 
-    print("pf2 |" + l4)
-done = False
-while not done:
+      pos_part = "*" * count
+      return f"{label:<4} {' ' * max_neg}|{pos_part} ({value:.2f} N*s)"
+
+  print("\nBar graph (horizontally flipped):")
+  print(format_bar("pi1", blocks["pi1"], pi1))
+  print(f"+    {' ' * max_neg}|")
+  print(format_bar("pi2", blocks["pi2"], pi2))
+  print(f"=    {' ' * max_neg}|")
+  print(format_bar("pf1", blocks["pf1"], pf1))
+  print(f"+    {' ' * max_neg}|")
+  print(format_bar("pf2", blocks["pf2"], pf2))
+  print("")
+
+
+def main():
+  while True:
     print("Welcome to momentum bar chart grapher")
-    print("What will you want to do?")
+    print("What would you like to do?")
     print("1- Model system")
     print("2- Find missing value & model")
     print("3- Explain the program")
     print("4- Stop program")
 
     try:
-        x = int(input("> "))
+      choice = int(input("> "))
     except EOFError:
-        break  # Exits the loop cleanly if no more input is available
+      break
+    except ValueError:
+      print("Invalid input, please enter a number 1-4.\n")
+      continue
 
-    if x == 4:
-        done = True
-    elif x == 3:
-        explain()
-    elif x == 2:
-        solveFor()
-    elif x == 1:
-        model()
+    if choice == 4:
+      break
+    elif choice == 3:
+      explain()
+    elif choice == 2:
+      solve_for()
+    elif choice == 1:
+      model()
     else:
-        print("Invalid input, please try again")
+      print("Invalid input, please try again.\n")
 
+
+if __name__ == "__main__":
+  main()
